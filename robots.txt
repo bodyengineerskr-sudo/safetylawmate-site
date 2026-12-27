@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bodyengineerskr-sudo.github.io/safetylawmate-site/sitemap.xml

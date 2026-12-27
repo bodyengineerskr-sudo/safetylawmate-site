@@ -1,0 +1,20 @@
+{
+  "name": "안전법규메이트 — 사업장 법정의무 비교·매칭",
+  "short_name": "안전법규메이트",
+  "description": "위험성평가 과태료·소방 15일 보고·전기안전관리 대행·HACCP·ISO·KC·사업장 폐기물 의무를 10초에 점검하는 무료 정보 비교·매칭 플랫폼 (민간 플랫폼, 공공기관 아님).",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f5f9",
+  "theme_color": "#1e3a8a",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
