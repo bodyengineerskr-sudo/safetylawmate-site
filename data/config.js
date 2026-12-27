@@ -1,16 +1,20 @@
 /* 안전법규메이트(SafetyLawMate) — 사이트 설정
- * - 현재는 100% 로컬 전용($0) MVP입니다. 외부 서버로 데이터를 보내지 않습니다.
- * - Supabase 연동은 아래 빈 스텁에 URL/KEY를 채운 뒤에만 켜도록 설계했습니다.
- *   (SUPABASE_URL 이 빈 문자열이면 앱은 localStorage(sc_*)에만 저장합니다.)
+ * - Supabase(mate-ops · ap-northeast-2 서울 리전) 실연동: 공개 publishable(anon) 키만 사용합니다.
+ *   (service_role 등 비밀 키는 절대 넣지 않습니다. 테이블 RLS: anon INSERT 전용 · SELECT/UPDATE/DELETE 차단)
+ * - 3문항 문의·입점 신청 제출 시 localStorage(sc_leads · sc_partner_draft)에 먼저 백업한 뒤
+ *   Supabase REST(/rest/v1/safe_leads · safe_partners)로 POST 합니다. 전송 실패 시에만
+ *   "이 브라우저에만 임시 저장"으로 정직하게 안내합니다.
+ * - GA4는 GTM 컨테이너 없이 순수 gtag.js + 측정 ID만 사용합니다.
  */
 window.SC_CONFIG = {
   BRAND_NAME: "안전법규메이트",
   BRAND_NAME_EN: "SafetyLawMate",
   AS_OF: "2026-12-27",
 
-  /* Supabase 스텁 — 지금은 비어 있음 (브라우저 로컬 저장만 사용) */
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: "",
+  /* Supabase (공개 publishable 키만) */
+  SUPABASE_URL: "https://vkoolmpxemsuraadizkq.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_09CYo3B8iT6VTXELsK7REw_N5H-4msf",
+  GA4_MEASUREMENT_ID: "G-B1J8ZC8K2L",
   TABLE_LEADS: "safe_leads",
   TABLE_PARTNERS: "safe_partners",
 
