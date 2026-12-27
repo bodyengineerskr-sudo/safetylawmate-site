@@ -18,10 +18,18 @@
 <meta property="og:title" content="대행업체 무료 파일럿 입점 — 면허·등록증 검증 체크리스트">
 <meta property="og:description" content="사업자등록증 + 면허·등록증 확인 후 입점. 현재 등록 업체 0곳 · 첫 파일럿 입점 접수 중.">
 <meta property="og:url" content="https://bodyengineerskr-sudo.github.io/safetylawmate-site/partners.html">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="대행업체 무료 파일럿 입점 — 안전법규메이트">
 <meta name="twitter:description" content="면허·등록증이 확인된 대행업체만 입점합니다. 사업자등록증·등록증 검증 체크리스트와 신청 초안 빌더.">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261227v12">
+<meta property="og:image" content="https://bodyengineerskr-sudo.github.io/safetylawmate-site/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="안전법규메이트 — 사업장 법정의무 10초 통합진단">
+<meta name="twitter:image" content="https://bodyengineerskr-sudo.github.io/safetylawmate-site/assets/og-card.png">
+<!-- GA4 gtag.js 전용 (측정 ID G-B1J8ZC8K2L) · GTM 컨테이너 미사용 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-B1J8ZC8K2L"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-B1J8ZC8K2L');</script>
 </head>
 <body data-page="partners">
 <a class="skip-link" href="#main">본문 바로가기</a>
@@ -145,7 +153,7 @@
         <li><div class="steps-text"><strong>공공기관 사칭 금지</strong><span class="steps-sub">관공서·공공기관과의 제휴·지정·후원 관계를 암시하는 표현을 허용하지 않습니다.</span></div></li>
         <li><div class="steps-text"><strong>허위 가격·허위 리뷰·과장 실적 금지</strong><span class="steps-sub">제출한 확인 자료로 증빙할 수 없는 가격·실적·리뷰는 게시하지 않습니다.</span></div></li>
         <li><div class="steps-text"><strong>견적·계약·대금은 업체와 직접</strong><span class="steps-sub">안전법규메이트는 단순 중개 플랫폼이며 계약 당사자가 아닙니다.</span></div></li>
-        <li><div class="steps-text"><strong>개인정보 최소 수집</strong><span class="steps-sub">이 페이지의 신청 초안은 브라우저에만 저장되며 외부로 전송되지 않습니다.</span></div></li>
+        <li><div class="steps-text"><strong>개인정보 최소 수집</strong><span class="steps-sub">신청 초안은 브라우저에 먼저 백업되고, 제출하면 서버(Supabase · 서울 리전)에 접수됩니다. 전송 실패 시에만 이 브라우저에 임시 저장됩니다.</span></div></li>
       </ol>
     </div>
   </section>
@@ -155,7 +163,7 @@
     <div class="section-head">
       <span class="section-kicker">입점 신청 초안 빌더</span>
       <h2 id="pd-title">입점 신청 초안 만들기</h2>
-      <p class="lede">입력 내용은 <strong>이 브라우저에만 저장</strong>됩니다(localStorage <code>sc_partner_draft</code>). 저장된 초안 JSON을 내려받아 입점 심사 자료로 사용하세요.</p>
+      <p class="lede">입력하면 먼저 <strong>이 브라우저(localStorage <code>sc_partner_draft</code>)에 백업</strong>되고, 아래 제출 버튼을 누르면 <strong>서버(Supabase)로 접수</strong>됩니다. 서버 전송이 실패한 경우에만 브라우저에 임시 저장된 상태로 남습니다.</p>
     </div>
     <div class="card">
       <form id="pd-form" class="pd-form" novalidate>
@@ -216,7 +224,7 @@
           <label for="pd-intro">소개·실적 요약</label>
           <textarea id="pd-intro" maxlength="600" placeholder="보유 인력·주요 실적·서비스 지역 등 확인 가능한 내용만 적어 주세요"></textarea>
         </div>
-        <label class="check"><input type="checkbox" id="pd-agree" required><span>사업자등록증 및 보유 면허·등록증 사본을 제출하며, 허위·도용 시 입점이 즉시 해제됨에 동의합니다.</span></label>
+        <label class="check"><input type="checkbox" id="pd-agree" required><span>사업자등록증 및 보유 면허·등록증 사본을 제출하며, 허위·도용 시 입점이 즉시 해제됨에 동의합니다. 제출 시 위 입력값이 서버(Supabase)에 접수됩니다.</span></label>
         <div class="form-actions">
           <button type="submit" class="btn btn-primary btn-lg" id="pd-submit">입점 신청 초안 저장하기</button>
           <button type="reset" class="btn" id="pd-reset">입력 초기화</button>
@@ -228,7 +236,7 @@
       <div class="inq-result" id="pd-result" hidden>
         <div class="card-head">
           <h3>저장된 입점 신청 초안</h3>
-          <p class="hint">이 브라우저에만 저장되어 있습니다. 아래 초안을 복사하거나 JSON으로 내려받아 제출하세요.</p>
+          <p class="hint">서버 접수 결과와 함께 이 브라우저에도 백업되어 있습니다. 아래 초안을 복사하거나 JSON으로 내려받아 보관하세요.</p>
         </div>
         <textarea id="pd-summary" class="copy-box" readonly rows="9" aria-label="입점 신청 초안"></textarea>
         <div class="form-actions">
@@ -256,7 +264,7 @@
 </footer>
 
 <script src="data/compliance_rules_2026_2027.js"></script>
-<script src="data/config.js"></script>
-<script src="app.js"></script>
+<script src="data/config.js?v=20261227v12"></script>
+<script src="app.js?v=20261227v12"></script>
 </body>
 </html>
