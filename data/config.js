@@ -27,5 +27,9 @@ window.SC_CONFIG = {
     NAME: "산업안전 대진단",
     PHONE: "1544-1133",
     ORG: "안전보건공단"
-  }
+  },
+
+  /* 수동 연결(컨시어지) 외부 연락처 슬롯 — 지금은 비워 둠(화면 미노출 · 추후 확장용) */
+  CONCIERGE_CHANNEL_URL: "",
+  CONCIERGE_LABEL: ""
 };
