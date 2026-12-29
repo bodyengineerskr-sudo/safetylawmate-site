@@ -65,6 +65,31 @@
   ]
 }
 </script>
+<!-- AEO 100 (2026-12-29): WebSite + Organization JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://bodyengineerskr-sudo.github.io/safetylawmate-site/#website",
+      "name": "안전법규메이트",
+      "alternateName": "SafetyLawMate",
+      "url": "https://bodyengineerskr-sudo.github.io/safetylawmate-site/",
+      "inLanguage": "ko-KR",
+      "description": "2027년 1월 1일 시행 위험성평가 과태료(50인 이상, 미실시 최대 1,000만 원)와 소방 자체점검 15일 보고, 전기안전관리 대행 기준 등 사업장 법정의무를 4개 입력으로 10초에 점검하는 무료 진단 도구. 모든 안내는 참고용이며 법률 자문이 아니다."
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://bodyengineerskr-sudo.github.io/safetylawmate-site/#organization",
+      "name": "안전법규메이트",
+      "alternateName": "SafetyLawMate",
+      "url": "https://bodyengineerskr-sudo.github.io/safetylawmate-site/",
+      "description": "안전법규메이트는 사업장 법정의무 정보 비교·매칭을 돕는 독립 민간 정보 플랫폼이다. 고용노동부·소방청 등 공공기관이 아니며, 등록·면허가 확인된 업체와의 연결만 중개한다."
+    }
+  ]
+}
+</script>
 <meta property="og:image" content="https://bodyengineerskr-sudo.github.io/safetylawmate-site/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -207,8 +232,8 @@
   <section class="sc-section" id="diagnosis" aria-labelledby="diag-title">
     <div class="section-head">
       <span class="section-kicker">STEP 1 · 10초 통합진단</span>
-      <h2 id="diag-title">법정의무 10초 통합진단</h2>
-      <p class="lede">업종·상시근로자 수·연면적(건물 소유 여부)·수전용량 4가지만 입력하면 <strong>긴급(레드) · 주의(옐로우) · 절약(그린)</strong> 3장의 리스크 카드로 정리해 드립니다. 입력값은 브라우저 밖으로 전송되지 않습니다.</p>
+      <h2 id="diag-title">2027년 위험성평가 과태료, 어떤 사업장이 대상인가요?</h2>
+      <p class="lede">2027년 1월 1일부터 50인 이상 사업장은 위험성평가를 실시하지 않으면 최대 1,000만 원의 과태료가 부과됩니다. 50인 미만은 2028년 1월 1일부터 시행되고 2027년 1월 1일~3월 31일은 특별지도기간입니다. 업종·상시근로자 수·연면적·수전용량 4가지만 입력하면 <strong>긴급·주의·절약</strong> 3장의 리스크 카드로 정리해 드리며, 입력값은 브라우저 밖으로 전송되지 않습니다. 이 사이트는 공공기관이 아닌 민간 정보 플랫폼이고 과태료는 사업장 조건에 따라 달라질 수 있습니다.</p>
     </div>
     <div class="card diag-card">
       <form id="diag-form" class="diag-form" novalidate>
@@ -535,7 +560,7 @@
   <section class="sc-section" id="fines-table" aria-labelledby="fines-title">
     <div class="section-head">
       <span class="section-kicker">한눈에 보기</span>
-      <h2 id="fines-title">무료 정부지원 · 주요 과태료·벌칙 요약</h2>
+      <h2 id="fines-title">위험성평가·소방·전기 의무 위반 과태료는 얼마인가요?</h2>
       <p class="lede">2026-12-27 기준 법령 요약 참고치입니다. 실제 적용과 부과 금액은 사업장 조건에 따라 달라질 수 있습니다.</p>
     </div>
     <div class="notice support-banner" role="note">
@@ -571,7 +596,7 @@
 <section class="sc-section" id="guides" aria-labelledby="guides-title">
   <div class="section-head">
     <span class="section-kicker">가이드</span>
-    <h2 id="guides-title">2027 법정의무 가이드</h2>
+    <h2 id="guides-title">2027년 50인 이상 사업장은 무엇을 준비해야 하나요?</h2>
     <p class="lede">위험성평가 특별지도기간과 50인 이상 사업장 의무를 한 페이지에 정리했습니다.</p>
   </div>
   <div class="split-2">
@@ -592,6 +617,26 @@
     <p class="footer-brand"><strong>안전법규메이트 (SafetyLawMate)</strong> — 사업장 법정의무 정보 비교·매칭 플랫폼</p>
     <p class="legal-defend" id="site-defend">안전법규메이트는 민간 정보 비교·매칭 플랫폼이며 고용노동부·소방청 등 공공기관이 아닙니다. 제공되는 의무 항목 및 과태료·벌칙 안내는 2026년 기준 법령 요약 참고치이며 법률 자문이 아닙니다. 실제 적용 여부와 과태료는 사업장 개별 조건에 따라 달라지므로 관할 행정기관 및 자격을 갖춘 등록 대행업체에서 최종 확인하시기 바랍니다. 당사는 등록·면허가 확인된 업체와의 연결만을 중개합니다.</p>
     <p class="footer-links"><a href="index.html">법정의무 진단</a> · <a href="risk-assessment-2027.html">위험성평가 2027</a> · <a href="fire-electric.html">소방·전기 점검</a> · <a href="partners.html">대행업체 입점</a> · <a href="legal.html">법적 고지·개인정보처리방침</a></p>
+    <!-- ▼ MATE_FAMILY_SNIPPET:safetylawmate ▼ -->
+    <style>
+    .mate-family{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.5;color:var(--muted);word-break:keep-all}
+    .mate-family__label{font-weight:700;letter-spacing:.01em}
+    .mate-family a{color:var(--text);font-weight:600;text-decoration:none;white-space:nowrap;padding:2px 0;border-bottom:1px solid transparent}
+    .mate-family a:hover,.mate-family a:focus-visible{color:var(--brand);border-bottom-color:var(--brand)}
+    .mate-family a:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:3px}
+    .mate-family__self{color:var(--brand);font-weight:800;white-space:nowrap}
+    @media (max-width:430px){.mate-family{gap:4px 10px;font-size:12px}}
+    </style>
+    <nav class="mate-family" aria-label="메이트 패밀리">
+      <span class="mate-family__label">메이트 패밀리</span>
+      <a href="https://bodyengineerskr-sudo.github.io/stock-compare-hub/?utm_source=safetylawmate&amp;utm_medium=footer&amp;utm_campaign=mate_family" target="_blank" rel="noopener" data-mf="jusikmate">주식메이트</a>
+      <a href="https://bodyengineerskr-sudo.github.io/yoyangmate/?utm_source=safetylawmate&amp;utm_medium=footer&amp;utm_campaign=mate_family" target="_blank" rel="noopener" data-mf="yoyangmate">요양메이트</a>
+      <span class="mate-family__self" aria-current="page">안전법규메이트</span>
+      <a href="https://bodyengineerskr-sudo.github.io/jeongbimate/?utm_source=safetylawmate&amp;utm_medium=footer&amp;utm_campaign=mate_family" target="_blank" rel="noopener" data-mf="jeongbimate">정비메이트</a>
+      <a href="https://bodyengineerskr-sudo.github.io/lottocheckmate/?utm_source=safetylawmate&amp;utm_medium=footer&amp;utm_campaign=mate_family" target="_blank" rel="noopener" data-mf="lottocheckmate">로또체크메이트</a>
+    </nav>
+    <script>document.querySelectorAll('.mate-family a[data-mf]').forEach(function(a){a.addEventListener('click',function(){if(window.gtag){window.gtag('event','family_nav_click',{from_site:'safetylawmate',to_site:a.dataset.mf});}});});</script>
+    <!-- ▲ MATE_FAMILY_SNIPPET:safetylawmate ▲ -->
     <p class="hint">기준일 2026-12-27 · 제공 정보는 법령 요약 참고치이며 최종 확인은 관할 행정기관 및 자격을 갖춘 등록 대행업체에서 하세요.</p>
   </div>
 </footer>
