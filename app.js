@@ -222,19 +222,24 @@
     });
   }
 
-  /* ---------------- D-Day (2027.01.01 위험성평가 과태료) ---------------- */
+  /* ---------------- D-Day (2027.01.01 위험성평가 과태료) ----------------
+     · 기준일 2027-01-01T00:00:00+09:00 (KST 오늘 날짜로 계산)
+     · 2027-01-01 전: D-n / 당일: 시행일(오늘 시행) / 2027-01-01~03-31: 시행 중 · 특별지도 / 2027-04-01~: 상시 시행 */
   function riskDday(todayIso) {
-    var t1 = '2027-01-01', gEnd = '2027-03-31', t2 = '2028-01-01';
+    var t1 = '2027-01-01', gEnd = '2027-03-31';
     var t = todayIso || kstTodayIso();
     if (t < t1) {
       var d = diffDays(t, t1);
       return { phase: 'before', days: d, label: 'D-' + d, short: 'D-' + d, main: '2027.01.01 위험성평가 과태료 시행' };
     }
+    if (t === t1) {
+      return { phase: 'day0', days: 0, label: '시행일', short: '오늘 시행', main: '2027.01.01 위험성평가 과태료 시행일 · 오늘 시행' };
+    }
     if (t <= gEnd) {
       var g = diffDays(t, gEnd);
-      return { phase: 'guidance', days: g, label: '특별지도기간 D-' + g, short: '지도기간 D-' + g, main: '특별지도기간 운영 중 (2027.01.01~03.31)' };
+      return { phase: 'guidance', days: g, label: '시행 중 · 특별지도', short: '시행 중 · 특별지도', main: '시행 중 · 특별지도기간 운영 (2027.01.01~03.31)' };
     }
-    return { phase: 'enforced', days: 0, label: '시행 중', short: '시행 중', main: '위험성평가 과태료 시행 중' };
+    return { phase: 'enforced', days: 0, label: '상시 시행', short: '상시 시행', main: '위험성평가 과태료 상시 시행' };
   }
   function phase2Days(todayIso) { return diffDays(todayIso || kstTodayIso(), '2028-01-01'); }
   function initDday() {
@@ -243,18 +248,26 @@
     var badge = $('#dday-badge');
     if (badge) {
       badge.textContent = d.label;
-      badge.classList.toggle('is-guidance', d.phase === 'guidance');
+      badge.classList.toggle('is-guidance', d.phase === 'guidance' || d.phase === 'day0');
       badge.classList.toggle('is-enforced', d.phase === 'enforced');
     }
     var sub = $('#dday-sub');
     if (sub) {
       var p2 = phase2Days(today);
-      if (d.phase === 'before') {
-        sub.textContent = '50인 이상 사업장 기준 · 특별지도기간 2027.01.01~03.31 · 50인 미만은 2028.01.01까지 유예 (D-' + p2 + ')';
-      } else if (d.phase === 'guidance') {
-        sub.textContent = '특별지도기간 2027.01.01~03.31 운영 중 · 50인 미만은 2028.01.01까지 유예 (D-' + p2 + ')';
+      if (p2 > 0) {
+        if (d.phase === 'before') {
+          sub.textContent = '50인 이상 사업장 기준 · 특별지도기간 2027.01.01~03.31 · 50인 미만은 2028.01.01까지 유예 (D-' + p2 + ')';
+        } else if (d.phase === 'day0') {
+          sub.textContent = '2027.01.01 오늘 시행 · 특별지도기간 2027.01.01~03.31 · 50인 미만은 2028.01.01까지 유예 (D-' + p2 + ')';
+        } else if (d.phase === 'guidance') {
+          sub.textContent = '시행 중 · 특별지도기간 2027.01.01~03.31 운영 중 · 50인 미만은 2028.01.01까지 유예 (D-' + p2 + ')';
+        } else {
+          sub.textContent = '50인 이상 상시 시행 중 · 50인 미만은 2028.01.01까지 유예 (D-' + p2 + ')';
+        }
+      } else if (d.phase === 'before') {
+        sub.textContent = '50인 이상 사업장 기준 · 특별지도기간 2027.01.01~03.31';
       } else {
-        sub.textContent = '50인 이상 시행 중 · 50인 미만은 2028.01.01까지 유예 (D-' + p2 + ')';
+        sub.textContent = '50인 이상·50인 미만 모두 시행 중 · 특별지도기간 종료';
       }
     }
     var notice = $('#top-notice-dday');
@@ -262,7 +275,7 @@
     var rBadge = $('#risk-dday-badge');
     if (rBadge) {
       rBadge.textContent = d.label;
-      rBadge.classList.toggle('is-guidance', d.phase === 'guidance');
+      rBadge.classList.toggle('is-guidance', d.phase === 'guidance' || d.phase === 'day0');
       rBadge.classList.toggle('is-enforced', d.phase === 'enforced');
     }
     var rText = $('#risk-dday-text');
